@@ -1,0 +1,107 @@
+plugins:
+  - rubocop-rspec
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.2
+  Exclude:
+    - "bin/**/*"
+    - "vendor/**/*"
+    - "pkg/**/*"
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/FrozenStringLiteralComment:
+  Enabled: true
+
+Metrics/MethodLength:
+  Max: 25
+
+Metrics/BlockLength:
+  Max: 50
+  Exclude:
+    - "spec/**/*"
+
+Metrics/ClassLength:
+  Max: 150
+
+Metrics/ModuleLength:
+  Max: 150
+
+Style/Documentation:
+  Enabled: false
+
+Naming/MethodParameterName:
+  MinNameLength: 1
+
+Naming/PredicateMethod:
+  Enabled: false
+
+RSpec/VerifiedDoubles:
+  Enabled: false
+
+RSpec/MessageSpies:
+  Enabled: false
+
+RSpec/IdenticalEqualityAssertion:
+  Enabled: false
+
+RSpec/StubbedMock:
+  Enabled: false
+
+Metrics/AbcSize:
+  Max: 40
+
+Metrics/CyclomaticComplexity:
+  Max: 10
+
+Metrics/PerceivedComplexity:
+  Max: 12
+
+Metrics/ParameterLists:
+  Max: 8
+
+RSpec/SpecFilePathFormat:
+  Enabled: false
+
+RSpec/MultipleExpectations:
+  Max: 8
+
+RSpec/ExampleLength:
+  Max: 30
+
+RSpec/MultipleMemoizedHelpers:
+  Max: 10
+
+Lint/EmptyBlock:
+  Exclude:
+    - "spec/**/*"
+
+# Security/MarshalLoad is acknowledged — we only load data we wrote ourselves
+# (child → parent pipe), never from external input.
+Security/MarshalLoad:
+  Enabled: false
+
+# Lint/RescueException is needed in Child#run to catch all exceptions from the block
+# and forward them over the pipe rather than crashing the child process.
+Lint/RescueException:
+  Exclude:
+    - "lib/agent_jail/child.rb"
+
+# set_memory / set_cpu are not property setters; they apply OS-level resource limits.
+Naming/AccessorMethodName:
+  Enabled: false
+
+# Spec files legitimately test multiple related classes in one file.
+RSpec/MultipleDescribes:
+  Enabled: false
+
+# Common RSpec pattern: multiline expect block followed by assertion on the error.
+Style/MultilineBlockChain:
+  Enabled: false
+
+# $test_agent_jail_var is used to assert fork isolation (child doesn't mutate parent globals).
+Style/GlobalVars:
+  Exclude:
+    - "spec/**/*"

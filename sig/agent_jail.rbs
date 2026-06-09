@@ -1,0 +1,41 @@
+module AgentJail
+  VERSION: String
+
+  class Error < StandardError
+  end
+
+  class TimeoutError < Error
+  end
+
+  class MemoryError < Error
+  end
+
+  class FilesystemError < Error
+  end
+
+  class UnsupportedPlatformError < Error
+  end
+
+  class SandboxError < Error
+    attr_reader original_class: String
+    attr_reader original_message: String
+    attr_reader original_backtrace: Array[String]?
+
+    def initialize: (original_class: String, original_message: String, original_backtrace: Array[String]?) -> void
+  end
+
+  class Configuration
+    attr_accessor default_timeout: Integer
+    attr_accessor default_memory_mb: Integer
+    attr_accessor default_fs_allow: Array[String]
+    attr_accessor on_unsupported: Symbol
+
+    def initialize: () -> void
+    def validate!: () -> void
+  end
+
+  def self.configure: () { (Configuration) -> void } -> void
+  def self.configuration: () -> Configuration
+  def self.reset!: () -> void
+  def self.run: (?timeout: Integer, ?cpu_timeout: Integer, ?memory_mb: Integer, ?fs_allow: Array[String], ?fs_read_allow: Array[String]) { () -> untyped } -> untyped
+end
